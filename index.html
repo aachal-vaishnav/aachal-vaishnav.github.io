@@ -1,97 +1,763 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Aachal Vaishnav | Java Backend Developer</title>
+<meta name="description" content="Aachal Vaishnav - Java Backend Developer specializing in Java, Spring Boot, REST APIs and MySQL.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
-  :root { color-scheme: light dark; --bg:#f6f7f4; --card:#fff; --ink:#15261f; --soft:#52645c; --accent:#0f7a55; --line:#d8e0da; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0e1613; --card:#16221d; --ink:#e6f0ea; --soft:#9db2a7; --accent:#4fd19c; --line:#2a3b33; } }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.6 system-ui, sans-serif; }
-  .wrap { max-width:56rem; margin:auto; padding:0 1.25rem; }
-  nav { display:flex; flex-wrap:wrap; gap:1.25rem; padding:1.25rem 0; }
-  a { color:var(--accent); }
-  h1 { font-size:clamp(2.2rem, 7vw, 3.8rem); line-height:1.1; margin:2.5rem 0 .5rem; }
-  h2 { margin:3.5rem 0 1rem; border-bottom:2px solid var(--line); }
-  .role { font-family:ui-monospace, monospace; color:var(--accent); }
-  .btn { display:inline-block; padding:.6rem 1.1rem; margin:0 .5rem .5rem 0; border:2px solid var(--accent); border-radius:6px; text-decoration:none; }
-  .btn[hidden] { display:none; }
-  .btn.main { background:var(--accent); color:var(--bg); }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(17rem, 1fr)); gap:1rem; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1.25rem; }
-  .card h3 { margin-top:0; }
-  .flow { font:.8rem ui-monospace, monospace; color:var(--soft); }
-  footer { margin-top:3.5rem; padding:1.5rem 0; color:var(--soft); }
+:root {
+  --bg: #F8F5F1;
+  --card: #FFFCF9;
+  --rose: #D8BFC0;
+  --rose-dark: #A77F83;
+  --beige: #EAE0D8;
+  --ink: #342F30;
+  --muted: #817777;
+  --line: #E9DFD9;
+  --shadow: 0 12px 35px rgba(91,65,65,.07);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1080px, 90%);
+  margin: auto;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.nav-links {
+  display: flex;
+  gap: 27px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.nav-links a:hover { color: var(--rose-dark); }
+
+.menu-btn {
+  display: none;
+  border: 0;
+  background: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 610px;
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  align-items: center;
+  gap: 50px;
+  padding: 75px 0;
+}
+
+.eyebrow {
+  color: var(--rose-dark);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+h1 {
+  font-size: clamp(44px, 7vw, 76px);
+  line-height: 1.12;
+  margin: 18px 0;
+  font-weight: 600;
+}
+
+h1 span { color: var(--rose-dark); }
+
+.hero h2 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+.hero p {
+  max-width: 550px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 23px;
+  border: 1px solid var(--rose-dark);
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .25s;
+}
+
+.btn.primary {
+  background: var(--rose-dark);
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.photo-frame {
+  width: 100%;
+  max-width: 340px;
+  margin: auto;
+  padding: 13px;
+  background: var(--beige);
+  border-radius: 48% 48% 12px 12px;
+  transform: rotate(2deg);
+  box-shadow: var(--shadow);
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 48% 48% 8px 8px;
+  background: #E4D8D1;
+}
+
+section { padding: 75px 0; }
+
+.section-label {
+  color: var(--rose-dark);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.section-title {
+  font-size: 38px;
+  margin: 8px 0 35px;
+}
+
+.about-box {
+  background: var(--card);
+  padding: 35px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.about-box p {
+  color: var(--muted);
+  max-width: 800px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 25px;
+  border-radius: 10px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+.card h3 {
+  font-size: 23px;
+  margin: 5px 0 12px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.project-preview {
+  height: 150px;
+  background: linear-gradient(135deg,#F0E5DF,#E5D5D2);
+  border-radius: 8px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.preview-window {
+  width: 78%;
+  height: 105px;
+  background: #FFFCF9;
+  border-radius: 7px;
+  padding: 12px;
+  box-shadow: 0 8px 20px #92797930;
+}
+
+.preview-dots {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.preview-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #C5A4A5;
+}
+
+.preview-line {
+  height: 7px;
+  width: 70%;
+  background: #E7D9D4;
+  border-radius: 4px;
+  margin: 8px 0;
+}
+
+.preview-line.short { width: 40%; }
+.preview-line.long { width: 90%; }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 17px 0;
+}
+
+.tag {
+  background: #F0E7E2;
+  color: #82676A;
+  padding: 5px 11px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.project-links {
+  display: flex;
+  gap: 20px;
+  margin-top: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--rose-dark);
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.skill-card {
+  background: var(--card);
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.skill-card h3 { font-size: 19px; }
+
+.skill-card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.timeline {
+  border-left: 2px solid var(--rose);
+  padding-left: 28px;
+  margin-left: 8px;
+}
+
+.timeline-item {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 22px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -37px;
+  top: 28px;
+  height: 14px;
+  width: 14px;
+  background: var(--rose-dark);
+  border-radius: 50%;
+}
+
+.timeline-item p, .timeline-item li {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.education {
+  background: var(--beige);
+  border-radius: 12px;
+  padding: 30px;
+}
+
+.contact-box {
+  text-align: center;
+  background: #EDE2DC;
+  padding: 55px 25px;
+  border-radius: 14px;
+}
+
+.contact-box p {
+  color: var(--muted);
+}
+
+.contact-email {
+  color: var(--rose-dark);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+footer {
+  text-align: center;
+  padding: 28px 0;
+  color: var(--muted);
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 700px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 55px 0;
+    gap: 35px;
+  }
+
+  .hero p { margin: auto; }
+  .buttons { justify-content: center; }
+  .photo-frame { max-width: 240px; }
+  .grid { grid-template-columns: 1fr; }
+  .skill-grid { grid-template-columns: 1fr 1fr; }
+  .section-title { font-size: 31px; }
+
+  .menu-btn { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 5%;
+    right: 5%;
+    background: var(--card);
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    flex-direction: column;
+    z-index: 10;
+  }
+
+  .nav-links.open { display: flex; }
+}
+
+@media(max-width: 420px) {
+  .skill-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
+
 <body>
-<div class="wrap">
-  <nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 
-  <header>
-    <h1>Aachal Vaishnav</h1>
-    <p class="role">Java Backend Developer · Spring Boot · MySQL</p>
-    <p>I build REST APIs and backend modules, and I deploy what I build. MCA graduate (2026), currently a Software Engineer Apprentice.</p>
-    <a class="btn main" href="#projects">See my live projects</a>
-    <a class="btn" href="https://github.com/aachal-vaishnav">GitHub</a>
-  </header>
+<div class="container">
 
-  <h2 id="projects">Projects</h2>
+<nav>
+  <a href="#" class="logo">Aachal.</a>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero">
+  <div class="reveal">
+    <div class="eyebrow">Hello, welcome to my portfolio</div>
+
+    <h1>I'm Aachal <span>Vaishnav.</span></h1>
+
+    <h2>Java Backend Developer | Spring Boot | MySQL</h2>
+
+    <p>
+      I build reliable backend systems, REST APIs and
+      database-driven applications. I enjoy turning
+      complex problems into simple, scalable solutions.
+    </p>
+
+    <div class="buttons">
+      <a class="btn primary" href="#projects">Explore My Work ↗</a>
+      <a class="btn" href="resume.pdf" download>Download Resume ↓</a>
+    </div>
+
+    <div class="buttons">
+      <a class="btn" href="https://github.com/aachal-vaishnav" target="_blank">GitHub ↗</a>
+      <a class="btn" href="mailto:aachalvaishnav89@gmail.com">Email Me ↗</a>
+    </div>
+  </div>
+
+  <div class="photo-frame reveal">
+    <!-- Replace profile.jpeg with your own photo -->
+    <img src="./profile.jpeg" alt="Aachal Vaishnav">
+  </div>
+</header>
+
+<!-- ABOUT -->
+
+<section id="about" class="reveal">
+  <div class="section-label">A little about me</div>
+  <h2 class="section-title">About Me</h2>
+
+  <div class="about-box">
+    <p>
+      I am an MCA graduate with a passion for backend
+      development and software engineering.
+    </p>
+
+    <p>
+      My primary focus is Java and Spring Boot.
+      I enjoy designing REST APIs, implementing business
+      logic, working with relational databases and
+      understanding how applications work behind the scenes.
+    </p>
+
+    <p>
+      I have built projects involving authentication,
+      expense management, database operations and
+      backend architecture. I am continuously learning
+      and improving my engineering skills.
+    </p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects" class="reveal">
+  <div class="section-label">Things I've built</div>
+  <h2 class="section-title">Featured Projects</h2>
+
   <div class="grid">
+
     <article class="card">
+      <div class="project-preview">
+        <div class="preview-window">
+          <div class="preview-dots"><i></i><i></i><i></i></div>
+          <div class="preview-line short"></div>
+          <div class="preview-line long"></div>
+          <div class="preview-line"></div>
+          <div class="preview-line short"></div>
+        </div>
+      </div>
+
+      <div class="eyebrow">01 / Backend Application</div>
       <h3>Job Application Tracker</h3>
-      <p>Multi-user app with private data for each user, JWT login, search, follow-up reminders and CSV export.</p>
-      <p class="flow">React → JWT filter → Controller → Service → JPA → TiDB</p>
-      <p>Java 21, Spring Boot, Spring Security, JPA, React, Docker</p>
-      <a href="https://job-application-tracker-bxex.onrender.com">Live demo</a> ·
-      <a href="https://github.com/aachal-vaishnav/Job-Application-Tracker">Code</a>
+
+      <p>
+        A multi-user application to manage job applications,
+        track progress, search opportunities and organize
+        follow-up reminders. Includes JWT authentication
+        and CSV export.
+      </p>
+
+      <div class="tags">
+        <span class="tag">Java 21</span>
+        <span class="tag">Spring Boot</span>
+        <span class="tag">Spring Security</span>
+        <span class="tag">React</span>
+        <span class="tag">Docker</span>
+        <span class="tag">TiDB</span>
+      </div>
+
+      <p class="project-links">
+        <a href="https://job-application-tracker-bxex.onrender.com" target="_blank">Live Demo ↗</a>
+        <a href="https://github.com/aachal-vaishnav/Job-Application-Tracker" target="_blank">Source Code ↗</a>
+      </p>
     </article>
+
     <article class="card">
+      <div class="project-preview">
+        <div class="preview-window">
+          <div class="preview-dots"><i></i><i></i><i></i></div>
+          <div class="preview-line"></div>
+          <div class="preview-line short"></div>
+          <div class="preview-line long"></div>
+          <div class="preview-line"></div>
+        </div>
+      </div>
+
+      <div class="eyebrow">02 / Financial Application</div>
       <h3>Splitwise Expense Management</h3>
-      <p>Splits group expenses equally, by amount or by percentage, and simplifies debts. Exact money maths with BigDecimal.</p>
-      <p class="flow">React → REST API → Service → Strategy + Factory</p>
-      <p>Java, Spring Boot, React, JUnit 5, Docker</p>
-      <a href="https://splitwise-expense-management.onrender.com">Live demo</a> ·
-      <a href="https://github.com/aachal-vaishnav/Splitwise-Expense-Management">Code</a>
+
+      <p>
+        An expense-sharing application that supports
+        equal, exact-amount and percentage-based splits.
+        Simplifies debts using strategy-based logic
+        and precise BigDecimal calculations.
+      </p>
+
+      <div class="tags">
+        <span class="tag">Java</span>
+        <span class="tag">Spring Boot</span>
+        <span class="tag">React</span>
+        <span class="tag">Strategy Pattern</span>
+        <span class="tag">Factory Pattern</span>
+        <span class="tag">JUnit 5</span>
+      </div>
+
+      <p class="project-links">
+        <a href="https://splitwise-expense-management.onrender.com" target="_blank">Live Demo ↗</a>
+        <a href="https://github.com/aachal-vaishnav/Splitwise-Expense-Management" target="_blank">Source Code ↗</a>
+      </p>
     </article>
-  </div>
-  <p class="flow">Demos use free hosting, so the first load can take about a minute.</p>
 
-  <h2 id="experience">Experience</h2>
-  <div class="card">
-    <h3>Software Engineer Apprentice, Combat Solutions AI</h3>
-    <p class="flow">January 2026 – Present</p>
-    <ul>
-      <li>Contributed to the design and initial implementation of Payment Gateway, Notification and Discount Coupon modules.</li>
-      <li>Designed and developed 10+ REST APIs with Spring Boot.</li>
-      <li>Optimised MySQL queries using joins, window functions and indexing.</li>
-      <li>Debugged existing backend functionality and kept daily technical documentation.</li>
-    </ul>
   </div>
+</section>
 
-  <h2 id="skills">Skills</h2>
+<!-- SKILLS -->
+
+<section id="skills" class="reveal">
+  <div class="section-label">What I work with</div>
+  <h2 class="section-title">Technical Skills</h2>
+
+  <div class="skill-grid">
+
+    <div class="skill-card">
+      <h3>Backend Development</h3>
+      <p>Java, Spring Boot, Spring MVC, Spring Security, REST APIs, Design Patterns</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Database</h3>
+      <p>MySQL, JPA, Hibernate, SQL Joins, Indexing, Query Optimization</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Frontend</h3>
+      <p>React, HTML, CSS, JavaScript</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Development Tools</h3>
+      <p>Git, GitHub, Maven, IntelliJ IDEA, Docker</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Testing</h3>
+      <p>JUnit 5, API Testing, Debugging</p>
+    </div>
+
+    <div class="skill-card">
+      <h3>Core Concepts</h3>
+      <p>OOP, Collections, DSA, System Design, SOLID Principles</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience" class="reveal">
+  <div class="section-label">My professional journey</div>
+  <h2 class="section-title">Experience</h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="eyebrow">January 2026 – Present</div>
+      <h3>Software Engineer Apprentice</h3>
+      <p><strong>Combat Solutions AI</strong></p>
+
+      <ul>
+        <li>Contributed to Payment Gateway, Notification and Discount Coupon modules.</li>
+        <li>Designed and developed 10+ REST APIs using Spring Boot.</li>
+        <li>Worked on MySQL query optimization using joins, window functions and indexing.</li>
+        <li>Debugged backend functionality and maintained technical documentation.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education" class="reveal">
+  <div class="section-label">Academic background</div>
+  <h2 class="section-title">Education</h2>
+
   <div class="grid">
-    <div class="card"><h3>Backend</h3>Java, Spring Boot, Spring MVC, REST APIs, design patterns</div>
-    <div class="card"><h3>Database</h3>MySQL, JPA, query optimisation, indexing</div>
-    <div class="card"><h3>Tools and frontend</h3>Git, GitHub, Docker, Maven, React, HTML, CSS</div>
+    <div class="education">
+      <div class="eyebrow">Postgraduate</div>
+      <h3>Master of Computer Applications</h3>
+      <p>MET Institute of Engineering, Nashik</p>
+      <strong>CGPA: 8.10 / 10</strong>
+    </div>
+
+    <div class="education">
+      <div class="eyebrow">Undergraduate</div>
+      <h3>Bachelor of Computer Applications</h3>
+      <p>KHTM College, Nashik</p>
+      <strong>CGPA: 7.30 / 10</strong>
+    </div>
   </div>
+</section>
 
-  <h2>Education</h2>
-  <p><strong>Master of Computer Applications, 2026</strong><br>Savitribai Phule Pune University, CGPA 8.10</p>
+<!-- CONTACT -->
 
-  <h2 id="contact">Contact</h2>
-  <p>Open to Java Backend Developer and Software Engineer roles.</p>
-  <a class="btn main" href="mailto:vaishnavaachal0@gmail.com">Email me</a>
-  <a class="btn" id="linkedin" hidden>LinkedIn</a>
+<section id="contact" class="reveal">
+  <div class="contact-box">
+    <div class="section-label">Let's connect</div>
+    <h2 class="section-title">Have an opportunity in mind?</h2>
 
-  <footer>Built by Aachal Vaishnav</footer>
+    <p>
+      I am open to Java Backend Developer and
+      Software Engineer opportunities.
+      Let's connect and build something meaningful.
+    </p>
+
+    <p>
+      <a class="contact-email"
+         href="mailto:aachalvaishnav89@gmail.com">
+         aachalvaishnav89@gmail.com
+      </a>
+    </p>
+
+    <div class="buttons" style="justify-content:center">
+      <a class="btn primary"
+         href="mailto:aachalvaishnav89@gmail.com">
+         Get In Touch ↗
+      </a>
+
+      <a class="btn"
+         href="https://github.com/aachal-vaishnav"
+         target="_blank">
+         GitHub ↗
+      </a>
+
+      <!-- Add your LinkedIn URL here -->
+      <a class="btn"
+         href="https://www.linkedin.com/in/aachal1/"
+         target="_blank">
+         LinkedIn ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & Built by Aachal Vaishnav</p>
+  <p>© <span id="year"></span> All rights reserved.</p>
+</footer>
+
 </div>
+
 <script>
-  // Paste your LinkedIn profile URL between the quotes; the button then appears.
-  const LINKEDIN = "";
-  if (LINKEDIN) Object.assign(document.getElementById("linkedin"), { href: LINKEDIN, hidden: false });
+  // Mobile navigation
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+  });
+
+  navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+    });
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+  });
+
+  // Current year
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
 </script>
+
 </body>
 </html>
