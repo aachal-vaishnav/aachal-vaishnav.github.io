@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aachal Vaishnav | Java Backend Developer</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f7f4; --card:#fff; --ink:#15261f; --soft:#52645c; --accent:#0f7a55; --line:#d8e0da; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0e1613; --card:#16221d; --ink:#e6f0ea; --soft:#9db2a7; --accent:#4fd19c; --line:#2a3b33; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:1rem/1.6 system-ui, sans-serif; }
+  .wrap { max-width:56rem; margin:auto; padding:0 1.25rem; }
+  nav { display:flex; flex-wrap:wrap; gap:1.25rem; padding:1.25rem 0; }
+  a { color:var(--accent); }
+  h1 { font-size:clamp(2.2rem, 7vw, 3.8rem); line-height:1.1; margin:2.5rem 0 .5rem; }
+  h2 { margin:3.5rem 0 1rem; border-bottom:2px solid var(--line); }
+  .role { font-family:ui-monospace, monospace; color:var(--accent); }
+  .btn { display:inline-block; padding:.6rem 1.1rem; margin:0 .5rem .5rem 0; border:2px solid var(--accent); border-radius:6px; text-decoration:none; }
+  .btn[hidden] { display:none; }
+  .btn.main { background:var(--accent); color:var(--bg); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(17rem, 1fr)); gap:1rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1.25rem; }
+  .card h3 { margin-top:0; }
+  .flow { font:.8rem ui-monospace, monospace; color:var(--soft); }
+  footer { margin-top:3.5rem; padding:1.5rem 0; color:var(--soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+
+  <header>
+    <h1>Aachal Vaishnav</h1>
+    <p class="role">Java Backend Developer · Spring Boot · MySQL</p>
+    <p>I build REST APIs and backend modules, and I deploy what I build. MCA graduate (2026), currently a Software Engineer Apprentice.</p>
+    <a class="btn main" href="#projects">See my live projects</a>
+    <a class="btn" href="https://github.com/aachal-vaishnav">GitHub</a>
+  </header>
+
+  <h2 id="projects">Projects</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>Job Application Tracker</h3>
+      <p>Multi-user app with private data for each user, JWT login, search, follow-up reminders and CSV export.</p>
+      <p class="flow">React → JWT filter → Controller → Service → JPA → TiDB</p>
+      <p>Java 21, Spring Boot, Spring Security, JPA, React, Docker</p>
+      <a href="https://job-application-tracker-bxex.onrender.com">Live demo</a> ·
+      <a href="https://github.com/aachal-vaishnav/Job-Application-Tracker">Code</a>
+    </article>
+    <article class="card">
+      <h3>Splitwise Expense Management</h3>
+      <p>Splits group expenses equally, by amount or by percentage, and simplifies debts. Exact money maths with BigDecimal.</p>
+      <p class="flow">React → REST API → Service → Strategy + Factory</p>
+      <p>Java, Spring Boot, React, JUnit 5, Docker</p>
+      <a href="https://splitwise-expense-management.onrender.com">Live demo</a> ·
+      <a href="https://github.com/aachal-vaishnav/Splitwise-Expense-Management">Code</a>
+    </article>
+  </div>
+  <p class="flow">Demos use free hosting, so the first load can take about a minute.</p>
+
+  <h2 id="experience">Experience</h2>
+  <div class="card">
+    <h3>Software Engineer Apprentice, Combat Solutions AI</h3>
+    <p class="flow">January 2026 – Present</p>
+    <ul>
+      <li>Contributed to the design and initial implementation of Payment Gateway, Notification and Discount Coupon modules.</li>
+      <li>Designed and developed 10+ REST APIs with Spring Boot.</li>
+      <li>Optimised MySQL queries using joins, window functions and indexing.</li>
+      <li>Debugged existing backend functionality and kept daily technical documentation.</li>
+    </ul>
+  </div>
+
+  <h2 id="skills">Skills</h2>
+  <div class="grid">
+    <div class="card"><h3>Backend</h3>Java, Spring Boot, Spring MVC, REST APIs, design patterns</div>
+    <div class="card"><h3>Database</h3>MySQL, JPA, query optimisation, indexing</div>
+    <div class="card"><h3>Tools and frontend</h3>Git, GitHub, Docker, Maven, React, HTML, CSS</div>
+  </div>
+
+  <h2>Education</h2>
+  <p><strong>Master of Computer Applications, 2026</strong><br>Savitribai Phule Pune University, CGPA 8.10</p>
+
+  <h2 id="contact">Contact</h2>
+  <p>Open to Java Backend Developer and Software Engineer roles.</p>
+  <a class="btn main" href="mailto:vaishnavaachal0@gmail.com">Email me</a>
+  <a class="btn" id="linkedin" hidden>LinkedIn</a>
+
+  <footer>Built by Aachal Vaishnav</footer>
+</div>
+<script>
+  // Paste your LinkedIn profile URL between the quotes; the button then appears.
+  const LINKEDIN = "";
+  if (LINKEDIN) Object.assign(document.getElementById("linkedin"), { href: LINKEDIN, hidden: false });
+</script>
+</body>
+</html>
